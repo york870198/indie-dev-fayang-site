@@ -2,7 +2,7 @@
   {
     "name": "house",
     "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/01-house.png",
-    "sha256": "f22d9f39b3e18a1760717b9fff33c2ec5ddbfe1f491305cac8739e2c9854bb79",
+    "sha256": "fa65f1c32c98f694e5760d67061260ee148ba32e43435ddbf5eb41a73168fa1a",
     "crop": [
       180,
       36,
@@ -26,7 +26,7 @@
   {
     "name": "house-close",
     "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/01-house.png",
-    "sha256": "f22d9f39b3e18a1760717b9fff33c2ec5ddbfe1f491305cac8739e2c9854bb79",
+    "sha256": "fa65f1c32c98f694e5760d67061260ee148ba32e43435ddbf5eb41a73168fa1a",
     "crop": [
       650,
       36,
@@ -95,7 +95,7 @@
   {
     "name": "serve",
     "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/02-serve.png",
-    "sha256": "340a9dccb2b76fa253ee7ce240318e509bfc293f222c66d227ff05b1311b3747",
+    "sha256": "3999ff320b061062f79d41754a935469bf7139bf3edd13511294ef78c0a5824d",
     "crop": null,
     "widths": [
       360,
@@ -115,7 +115,7 @@
   {
     "name": "preview",
     "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/02-preview.png",
-    "sha256": "6c921afb86e8b5f5d54dde313048f763b349f3fad2a507b5a9f1eed4b598e424",
+    "sha256": "0ac84d17165e2532cc7e50092151a1754c40686ce17d57af12c90aa27a7d055a",
     "crop": null,
     "widths": [
       1920
@@ -132,7 +132,7 @@
   {
     "name": "preview-phone",
     "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/03-preview.png",
-    "sha256": "22433421918a44e522cff33ae0cb1f7779d82a545d6cc6d6b5e320b131e20c5e",
+    "sha256": "837047a6a7997f6b969683b9e79b49b20ef46dbc0fd2eee48e9915cebc55c5ca",
     "crop": null,
     "widths": [
       360,
@@ -152,7 +152,7 @@
   {
     "name": "mountain",
     "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/03-mountain.png",
-    "sha256": "aa70bcf3ac4e634706bbcf6f71c29cebda3b4820f751b51ee23a8dcbb10626ab",
+    "sha256": "169f965537b64ea91632b212ad585df9fd07c3983bb03f021f7d2ed8bfa94458",
     "crop": [
       120,
       36,

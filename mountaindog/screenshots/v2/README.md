@@ -1,4 +1,4 @@
-# Mountain Dog 網站圖片更新（工票 04）
+# Mountain Dog 網站圖片更新（v2）
 
 ## 畫面目標
 
@@ -9,8 +9,8 @@
 ## 素材來源
 
 - 每張 WebP 的來源 SHA-256、裁切座標及輸出寬度列於 `provenance.json`。座標採原圖像素，順序為 left、top、right、bottom；null 表示完整畫面。縮放維持比例，以 Pillow LANCZOS、WebP quality 88 / method 6 輸出。
-- `house`、`house-close`、`mountain`、`preview` 來自 MountainDog 專案素材 v2 的 10 吋平板繁中成品；版本 1.4.2-debug，來源提交 1855522，裝置與原始紀錄見該專案 `screenshots/tablet-provenance.json`。
-- `serve`、`preview-phone` 來自同批手機繁中成品，來源提交 4f18888。避開已有按鍵裁切缺陷的手機橫向預覽。
+- `house`、`house-close`、`mountain`、`preview` 來自 MountainDog 專案素材 v2 的 10 吋平板繁中成品（2026-11-29 依 ADR 0013 與 `store-puppy-recapture #04` 重拍更新，版本 `1.5.0-debug / versionCode 10`，交付提交 `c30798c`，裝置與原始紀錄見該專案 `assets/store-listing-v2/screenshots/tablet-provenance.json`）。
+- `serve`、`preview-phone` 來自同批手機繁中成品（`store-puppy-recapture #03`，版本 `1.5.0-debug / versionCode 10`，交付提交 `6473776`）。橫向預覽仍採用 10 吋平板畫面以呈現寬版操作。
 - `sleep`、`roll` 另於 2026-11-25 使用當前遊戲（提交 6753903，工作區僅版號變更）在隔離 Chromium 1000×750 視窗補拍；示範資料為麻糬、營養 420、餵食 30 次。使用遊戲自然活動，僅以既有 activityIdle=1 縮短待機等待並隱藏開發滑桿，沒有替換狗狗或背景。原圖及來源紀錄存於 MountainDog 專案的 `assets/store-listing-v2/website/`。
 - 場景與日常圖裁去系統列及操作區；玩法圖完整保留所有操作介面。沒有生成新美術，也沒有用修圖掩蓋遊戲缺陷。
 - v1 圖片保留供開發者首頁與封測說明頁使用，本票只更新 Mountain Dog 產品頁。
@@ -32,4 +32,4 @@
 
 產品頁既有自動測試已調整為「首屏先看見狗狗，QR 在展示內容之後」。其他既有靜態輸出、無 JavaScript 導覽、政策與測試指南行為持續執行原測試。
 
-目視證據存於 MountainDog 專案 `.scratch/store-refresh/evidence/`，包含手機、平板、桌面、窄螢幕與手機深色。另檢查 200% 文字、跳到主內容、全部圖片及內部連結。
+目視證據存於 MountainDog 專案 `.scratch/store-puppy-recapture/evidence/`（前次 1.4.2 紀錄留存於 `.scratch/store-refresh/evidence/`），包含手機、平板、桌面、窄螢幕與手機深色。另檢查 200% 文字、跳到主內容、全部圖片及內部連結。
