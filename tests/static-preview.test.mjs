@@ -89,7 +89,7 @@ test('app-ads.txt returns the original bytes as plain text', async () => {
 
 test('recruitment styles, icon and screenshots retain their original bytes', async () => {
   const recruitmentAssets = ['testing.css', 'testing-qr.svg', 'assets/motion/motion.css', 'icon.png',
-    'screenshots/screen-1.jpg', 'screenshots/screen-2.jpg', 'screenshots/screen-3.jpg']
+    'screenshots/v3/testing-world-1080.webp', 'screenshots/v3/serve-1080.webp', 'screenshots/v3/preview-phone-1080.webp']
   for (const path of ['style.css', 'favicon.svg', ...recruitmentAssets.map(asset => `mountaindog/${asset}`)]) {
     const response = await fetch(`${origin}/${path}`)
     assert.equal(response.status, 200, path)
@@ -173,7 +173,7 @@ test('navigation and terms pages keep their layout and skip links without JavaSc
       assert.equal(page.url(), `${origin}${target}`)
     }
     await page.goto(origin)
-    await page.getByRole('link', { name: '查看產品介紹' }).click()
+    await page.getByRole('link', { name: '查看遊戲主頁' }).click()
     assert.equal(page.url(), `${origin}/mountaindog/`)
     await page.close()
   }
@@ -189,7 +189,7 @@ test('the static product page leads to the guide, four policy documents and the 
   await page.route('https://**/*', route => route.abort())
 
   await page.goto(origin)
-  await page.getByRole('link', { name: '查看產品介紹' }).tap()
+  await page.getByRole('link', { name: '查看遊戲主頁' }).tap()
   await page.waitForURL(`${origin}/mountaindog/`)
   const joinLink = page.getByRole('main').getByRole('link', { name: '加入封閉測試', exact: true })
   await joinLink.scrollIntoViewIfNeeded()
@@ -276,7 +276,7 @@ test('desktop recruitment keeps keyboard, screenshot and motion behavior after n
   await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
   assert.equal(await image.evaluate(node => getComputedStyle(node).transform), 'none')
   const [popup] = await Promise.all([page.waitForEvent('popup'), screenshot.press('Enter')])
-  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/screen-1.jpg`)
+  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/v3/serve-1080.webp`)
   assert.deepEqual(pageErrors, [])
 })
 
@@ -299,7 +299,7 @@ test('touch recruitment keeps the anchor, disclosures and screenshot link withou
   const screenshot = preview.locator('a.m-zoom').last()
   assert.equal(await screenshot.locator('img').evaluate(node => getComputedStyle(node).transform), 'none')
   const [popup] = await Promise.all([page.waitForEvent('popup'), screenshot.tap()])
-  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/screen-3.jpg`)
+  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/v3/preview-phone-1080.webp`)
 })
 
 test('legal pages keep their deep links, language links and responsive table of contents', async t => {

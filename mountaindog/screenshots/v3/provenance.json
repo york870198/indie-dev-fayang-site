@@ -1,0 +1,263 @@
+[
+  {
+    "name": "house",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/01-house.png",
+    "sha256": "2a5090bfe7d0225381fba60d205c889e728fc5376ac680785d015cb656febe1f",
+    "crop": [
+      120,
+      36,
+      1720,
+      836
+    ],
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      1600,
+      800
+    ]
+  },
+  {
+    "name": "house-close",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/01-house.png",
+    "sha256": "2a5090bfe7d0225381fba60d205c889e728fc5376ac680785d015cb656febe1f",
+    "crop": [
+      620,
+      36,
+      1520,
+      836
+    ],
+    "widths": [
+      450,
+      900
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      900,
+      800
+    ]
+  },
+  {
+    "name": "catalog",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/01-house.png",
+    "sha256": "2a5090bfe7d0225381fba60d205c889e728fc5376ac680785d015cb656febe1f",
+    "crop": [
+      620,
+      36,
+      1520,
+      836
+    ],
+    "widths": [
+      420,
+      720
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      900,
+      800
+    ]
+  },
+  {
+    "name": "sleep",
+    "source": "MountainDog/assets/store-listing-v2/website/sleep.png",
+    "sha256": "5d9437f613e8d7ba2d5b74af42f2fceb0db0cf2dc92bd72b5a225cc93f0076cb",
+    "crop": [
+      250,
+      230,
+      1000,
+      600
+    ],
+    "widths": [
+      450,
+      750
+    ],
+    "sourceSize": [
+      1000,
+      750
+    ],
+    "outputRatio": [
+      750,
+      370
+    ]
+  },
+  {
+    "name": "roll",
+    "source": "MountainDog/assets/store-listing-v2/website/roll.png",
+    "sha256": "ad113606b1872541fd1b8715d560c1d6fb62e4b9db6a383793039a6c686744b3",
+    "crop": [
+      250,
+      230,
+      1000,
+      600
+    ],
+    "widths": [
+      450,
+      750
+    ],
+    "sourceSize": [
+      1000,
+      750
+    ],
+    "outputRatio": [
+      750,
+      370
+    ]
+  },
+  {
+    "name": "serve",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/02-serve.png",
+    "sha256": "4dce03f437b25560351424bdf03cccbdf5b2348021510d77522c8acfb39ad259",
+    "crop": null,
+    "widths": [
+      360,
+      480,
+      720,
+      1080
+    ],
+    "sourceSize": [
+      1080,
+      1920
+    ],
+    "outputRatio": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "preview-phone",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/03-preview.png",
+    "sha256": "765397293a1d413c3316e00c673d9c3ec6edd9c7f66c3114cc7d7bf53ebb8e1e",
+    "crop": null,
+    "widths": [
+      360,
+      480,
+      720,
+      1080
+    ],
+    "sourceSize": [
+      1080,
+      1920
+    ],
+    "outputRatio": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "preview",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/02-preview.png",
+    "sha256": "a4f1dc6afbe069a539576db60d0b0f54733690da318ecf8381b9cfc185174199",
+    "crop": null,
+    "widths": [
+      1920
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "collection",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/04-collection.png",
+    "sha256": "d463bfede2d253b50695a3714e836b586812374a737377c81604458d24ac92cc",
+    "crop": [
+      0,
+      36,
+      1920,
+      1032
+    ],
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      1920,
+      996
+    ]
+  },
+  {
+    "name": "collection-full",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/04-collection.png",
+    "sha256": "d463bfede2d253b50695a3714e836b586812374a737377c81604458d24ac92cc",
+    "crop": null,
+    "widths": [
+      1920
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "mountain",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/03-mountain.png",
+    "sha256": "2a718c810a8803d03b556dbf9a0b41bd6762c5458399b8de7ff35deed243b760",
+    "crop": [
+      120,
+      36,
+      1800,
+      846
+    ],
+    "widths": [
+      480,
+      960,
+      1680
+    ],
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "outputRatio": [
+      1680,
+      810
+    ]
+  },
+  {
+    "name": "testing-world",
+    "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/01-house.png",
+    "sha256": "27aafc0aa8275888e72843777033f514cd2f5b6a185c416aabca9bb2628f80ed",
+    "crop": [
+      8,
+      434,
+      1072,
+      1450
+    ],
+    "widths": [
+      540,
+      1080
+    ],
+    "sourceSize": [
+      1080,
+      1920
+    ],
+    "outputRatio": [
+      1064,
+      1016
+    ]
+  }
+]

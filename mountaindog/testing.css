@@ -27,7 +27,7 @@
 .recruit-status { font-size: 1rem; margin-bottom: 24px; }
 .hero-invitation { margin: 24px 0 0; color: var(--muted); font-size: 1rem; }
 .recruit-world { aspect-ratio: 1.05; overflow: hidden; background: #bcd9f3; }
-.recruit-world img { display: block; width: 100%; height: auto; transform: translateY(-4%); }
+.recruit-world img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 
 .recruit-steps { padding-block: 96px; min-height: 100svh; }
 .section-intro { max-width: 62ch; }
@@ -74,7 +74,7 @@
   .recruit-hero h1 { font-size: clamp(2.5rem, 6.5vw, 3.5rem); }
   .hero-copy { max-width: none; }
   .recruit-world { width: 100%; aspect-ratio: 1.64; }
-  .recruit-world img { width: 100%; transform: translateY(-20%); }
+  .recruit-world img { width: 100%; height: 100%; object-position: center 50%; }
   .hero-lead { margin: 24px 0 16px; }
   .hero-invitation { display: none; }
   .enrollment-list { grid-template-columns: 1fr; gap: 16px; }
@@ -95,7 +95,7 @@
   .hero-lead { font-size: 1.125rem; }
   .recruit-status { font-size: .9375rem; }
   .recruit-world { aspect-ratio: 1.18; }
-  .recruit-world img { transform: translateY(-9%); }
+  .recruit-world img { object-position: center 45%; }
   .recruit-page .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
   .step-map { gap: 8px 20px; }
   .step-map a { font-size: .9375rem; }

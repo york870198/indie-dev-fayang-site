@@ -104,6 +104,7 @@
 
 .game-moments,
 .game-feeding,
+.game-finds,
 .game-growth {
   padding-block: var(--s-7);
   border-top: 1px solid var(--line);
@@ -352,6 +353,7 @@
 
   .game-moments,
   .game-feeding,
+  .game-finds,
   .game-growth,
   .game-visit {
     padding-block: var(--s-8);
@@ -406,6 +408,7 @@
 
   .game-moments,
   .game-feeding,
+  .game-finds,
   .game-growth,
   .game-visit {
     padding-block: var(--s-9);
@@ -436,6 +439,7 @@
 
   .game-moments,
   .game-feeding,
+  .game-finds,
   .game-growth {
     display: flex;
     flex-direction: column;
@@ -458,7 +462,7 @@
     margin-top: 0;
   }
 
-  .game-product :is(.game-hero-image, .game-moment-pair, .game-growth) img {
+  .game-product :is(.game-hero-image, .game-moment-pair, .game-finds, .game-growth) img {
     width: auto;
     max-width: 100%;
     max-height: max(280px, calc(100svh - 18rem));
@@ -468,7 +472,7 @@
     margin-inline-start: auto;
   }
 
-  .game-product .game-growth img {
+  .game-product :is(.game-finds, .game-growth) img {
     max-height: max(280px, calc(100svh - 16rem));
     margin-inline: auto;
   }
