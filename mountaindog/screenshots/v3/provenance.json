@@ -197,23 +197,6 @@
     ]
   },
   {
-    "name": "collection-full",
-    "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/04-collection.png",
-    "sha256": "d463bfede2d253b50695a3714e836b586812374a737377c81604458d24ac92cc",
-    "crop": null,
-    "widths": [
-      1920
-    ],
-    "sourceSize": [
-      1920,
-      1080
-    ],
-    "outputRatio": [
-      1920,
-      1080
-    ]
-  },
-  {
     "name": "mountain",
     "source": "MountainDog/assets/store-listing-v2/screenshots/tablet-10/zh-Hant/03-mountain.png",
     "sha256": "2a718c810a8803d03b556dbf9a0b41bd6762c5458399b8de7ff35deed243b760",
@@ -235,29 +218,6 @@
     "outputRatio": [
       1680,
       810
-    ]
-  },
-  {
-    "name": "testing-world",
-    "source": "MountainDog/assets/store-listing-v2/screenshots/phone/zh-Hant/01-house.png",
-    "sha256": "27aafc0aa8275888e72843777033f514cd2f5b6a185c416aabca9bb2628f80ed",
-    "crop": [
-      8,
-      434,
-      1072,
-      1450
-    ],
-    "widths": [
-      540,
-      1080
-    ],
-    "sourceSize": [
-      1080,
-      1920
-    ],
-    "outputRatio": [
-      1064,
-      1016
     ]
   }
 ]

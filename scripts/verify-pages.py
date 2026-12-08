@@ -44,10 +44,9 @@ def verify(site, origin):
     opener = build_opener(KeepRedirect())
     required = {
         'index.html', '404.html', 'app-ads.txt', 'favicon.svg', 'style.css', 'toc.js',
-        'mountaindog/index.html', 'mountaindog/testing.html', 'mountaindog/testing.css',
+        'mountaindog/index.html',
         'mountaindog/privacy.html', 'mountaindog/privacy-en.html',
         'mountaindog/terms.html', 'mountaindog/terms-en.html', 'mountaindog/icon.png',
-        'mountaindog/assets/motion/motion.css',
         *(f'mountaindog/screenshots/screen-{number}.jpg' for number in range(1, 4)),
     }
     # Follow the release artifact so new assets and legacy rollbacks use the same check.

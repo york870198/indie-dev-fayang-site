@@ -13,13 +13,12 @@ const legalPages = [
   { path: 'mountaindog/terms-en.html', alternate: 'mountaindog/terms.html', anchor: 'license', policy: 'mountaindog/privacy-en.html' },
 ]
 const termsPages = legalPages.filter(page => page.policy)
-const testingPath = '/mountaindog/testing.html'
 const navigationPages = [
   { path: '/', source: 'index.html', status: 200 },
   { path: '/index.html', source: 'index.html', status: 200 },
   { path: '/mountaindog/', source: 'mountaindog/index.html', status: 200 },
   { path: '/mountaindog/index.html', source: 'mountaindog/index.html', status: 200 },
-  { path: testingPath, source: 'mountaindog/testing.html', status: 200 },
+  { path: '/mountaindog/testing.html', source: '404.html', status: 404 }, // 封閉測試結束，頁面已關閉
   { path: '/404.html', source: '404.html', status: 200 },
   { path: '/mountaindog/missing/page.html', source: '404.html', status: 404 },
 ]
@@ -87,10 +86,9 @@ test('app-ads.txt returns the original bytes as plain text', async () => {
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile('app-ads.txt'))
 })
 
-test('recruitment styles, icon and screenshots retain their original bytes', async () => {
-  const recruitmentAssets = ['testing.css', 'testing-qr.svg', 'assets/motion/motion.css', 'icon.png',
-    'screenshots/v3/testing-world-1080.webp', 'screenshots/v3/serve-1080.webp', 'screenshots/v3/preview-phone-1080.webp']
-  for (const path of ['style.css', 'favicon.svg', ...recruitmentAssets.map(asset => `mountaindog/${asset}`)]) {
+test('styles, icon and screenshots retain their original bytes', async () => {
+  const productAssets = ['icon.png', 'screenshots/v3/serve-1080.webp', 'screenshots/v3/preview-phone-1080.webp']
+  for (const path of ['style.css', 'favicon.svg', ...productAssets.map(asset => `mountaindog/${asset}`)]) {
     const response = await fetch(`${origin}/${path}`)
     assert.equal(response.status, 200, path)
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(path), path)
@@ -110,7 +108,7 @@ test('navigation pages keep the original documents and HTTP status', async () =>
   }
 })
 
-test('the static homepage introduces Fayang and links to the product and testing guide', async () => {
+test('the static homepage introduces Fayang and links to the product', async () => {
   for (const path of ['/', '/index.html']) {
     const response = await fetch(`${origin}${path}`)
     assert.equal(response.status, 200)
@@ -124,11 +122,10 @@ test('the static homepage introduces Fayang and links to the product and testing
     const asset = await fetch(new URL(image.attrs.find(attr => attr.name === 'src').value, response.url))
     assert.equal(asset.status, 200)
     assert.equal(asset.headers.get('content-type'), 'image/webp')
-    for (const href of ['mountaindog/', 'mountaindog/testing.html']) {
-      assert.ok(find(main, node => node.tagName === 'a' && node.attrs.some(attr =>
-        attr.name === 'href' && attr.value === href)), href)
-      assert.equal((await fetch(new URL(href, response.url))).status, 200)
-    }
+    assert.ok(find(main, node => node.tagName === 'a' && node.attrs.some(attr =>
+      attr.name === 'href' && attr.value === 'mountaindog/')))
+    assert.equal((await fetch(new URL('mountaindog/', response.url))).status, 200)
+    assert.equal(find(main, node => node.attrs?.some(attr => attr.value.includes('testing'))), undefined, 'no closed-testing entry')
   }
 })
 
@@ -179,7 +176,7 @@ test('navigation and terms pages keep their layout and skip links without JavaSc
   }
 })
 
-test('the static product page leads to the guide, four policy documents and the homepage', async t => {
+test('the static product page leads to four policy documents and the homepage', async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({
@@ -191,10 +188,6 @@ test('the static product page leads to the guide, four policy documents and the 
   await page.goto(origin)
   await page.getByRole('link', { name: '查看遊戲主頁' }).tap()
   await page.waitForURL(`${origin}/mountaindog/`)
-  const joinLink = page.getByRole('main').getByRole('link', { name: '加入封閉測試', exact: true })
-  await joinLink.scrollIntoViewIfNeeded()
-  await joinLink.tap()
-  await page.waitForURL(`${origin}${testingPath}`)
 
   for (const path of ['/mountaindog/', '/mountaindog/index.html']) {
     assert.equal((await page.goto(`${origin}${path}`)).status(), 200)
@@ -213,7 +206,7 @@ test('the static product page leads to the guide, four policy documents and the 
   }
 })
 
-test('the product shows the dog before recruitment and keeps its pictures accessible without JavaScript', async t => {
+test('the product shows the dog before the store entry and keeps its pictures accessible without JavaScript', async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [1440, 900]]) {
@@ -225,10 +218,10 @@ test('the product shows the dog before recruitment and keeps its pictures access
     await hero.evaluate(node => node.decode())
     const box = await hero.boundingBox()
     assert.ok(box && box.y < height && box.y + box.height / 2 < height, `dog is in the first viewport at ${width}`)
-    const qr = page.getByRole('img', { name: '封閉測試頁面的 QR code', includeHidden: true })
-    assert.equal(await qr.count(), 1)
-    if (width < 640) assert.equal(await qr.isVisible(), false, 'phones use the direct testing link')
-    else assert.ok((await qr.boundingBox()).y > box.y + box.height, 'recruitment follows the game imagery')
+    const storeSlot = page.locator('.game-store-slot')
+    assert.equal(await storeSlot.textContent(), '即將在 Google Play 上架')
+    assert.equal(await page.locator('main a[href*="testing"], main a[href*="play.google"]').count(), 0, 'no link until the store page is public')
+    assert.ok((await storeSlot.boundingBox()).y > box.y + box.height, 'the store entry follows the game imagery')
     for (const image of await page.locator('main img:visible').all()) {
       await image.scrollIntoViewIfNeeded()
       await image.evaluate(node => node.decode())
@@ -244,62 +237,6 @@ test('the product shows the dog before recruitment and keeps its pictures access
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.close()
   }
-})
-
-test('desktop recruitment keeps keyboard, screenshot and motion behavior after navigation', async t => {
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
-  const page = await browser.newPage({ viewport: { width: 1440, height: 800 } })
-  await page.route('https://**/*', route => route.abort())
-  const pageErrors = []
-  page.on('pageerror', error => pageErrors.push(error.message))
-  await page.goto(`${origin}/mountaindog/`)
-  await page.locator('main a[href="testing.html"]').first().click()
-  await page.locator('header a[href="./"]').click()
-  await page.goBack()
-  assert.equal(page.url(), `${origin}${testingPath}`)
-
-  const help = page.locator('details.inline-help').first()
-  await help.locator('summary').press('Enter')
-  assert.notEqual(await help.getAttribute('open'), null)
-
-  const screenshot = page.locator('details.game-preview a.m-zoom').first()
-  const preview = page.locator('details.game-preview')
-  assert.equal(await preview.getAttribute('open'), null)
-  await preview.locator('summary').press('Enter')
-  assert.notEqual(await preview.getAttribute('open'), null)
-  const image = screenshot.locator('img')
-  await screenshot.hover()
-  await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
-  assert.notEqual(await image.evaluate(node => getComputedStyle(node).transform), 'none')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
-  assert.equal(await image.evaluate(node => getComputedStyle(node).transform), 'none')
-  const [popup] = await Promise.all([page.waitForEvent('popup'), screenshot.press('Enter')])
-  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/v3/serve-1080.webp`)
-  assert.deepEqual(pageErrors, [])
-})
-
-test('touch recruitment keeps the anchor, disclosures and screenshot link without JavaScript', async t => {
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
-  const page = await browser.newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, javaScriptEnabled: false })
-  await page.route('https://**/*', route => route.abort())
-  await page.goto(`${origin}${testingPath}`)
-  await page.locator('header a[href="#steps"]').tap()
-  assert.equal(await page.locator(':target').getAttribute('id'), 'steps')
-  const help = page.locator('details.inline-help').first()
-  await help.locator('summary').tap()
-  assert.notEqual(await help.getAttribute('open'), null)
-
-  const preview = page.locator('details.game-preview')
-  assert.equal(await preview.getAttribute('open'), null)
-  await preview.locator('summary').tap()
-  assert.notEqual(await preview.getAttribute('open'), null)
-  const screenshot = preview.locator('a.m-zoom').last()
-  assert.equal(await screenshot.locator('img').evaluate(node => getComputedStyle(node).transform), 'none')
-  const [popup] = await Promise.all([page.waitForEvent('popup'), screenshot.tap()])
-  assert.equal(popup.url(), `${origin}/mountaindog/screenshots/v3/preview-phone-1080.webp`)
 })
 
 test('legal pages keep their deep links, language links and responsive table of contents', async t => {

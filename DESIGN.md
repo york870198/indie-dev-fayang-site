@@ -152,13 +152,13 @@ components:
 
 Fayang 的設計系統像一本攤開在自然光下的獨立開發者手札：以暖米紙底、炭墨正文與單一栗紅陶土強調色構成安靜而踏實的閱讀介面，讓實際遊戲畫面與中英文政策條款各自從容安放。整個網站不依賴執行期 JavaScript，優先使用語意 HTML、原生控制項與精準的留白節奏，確保玩家、家長與審查人員在手機、桌面、鍵盤與列印環境下都能直接完成閱讀與操作。
 
-本系統明確拒絕兩種視覺反例：其一，拒絕霓虹色、紫藍漸層與過度玻璃擬態等通用科技 SaaS 套版視覺；其二，拒絕以 AI 生成畫面、浮誇宣傳數據或假評價取代實際遊戲截圖與真實的封閉測試狀態。
+本系統明確拒絕兩種視覺反例：其一，拒絕霓虹色、紫藍漸層與過度玻璃擬態等通用科技 SaaS 套版視覺；其二，拒絕以 AI 生成畫面、浮誇宣傳數據或假評價取代實際遊戲截圖與真實的上架狀態。
 
 **Key Characteristics:**
 - 暖紙三階中性色（底色、區塊面、卡片面）搭配單一栗紅陶土強調色，亮／暗色全面通過 WCAG AA 並接近 AAA 對比。
 - 實際遊戲截圖直角無裁切圓角呈現，附帶可驗證來源紀錄，與精簡中文文案並置。
 - 克制且踏實的原生互動：44–48px 點擊熱區、細微的 90–200ms 觸感回饋，減少動態時保留靜態色彩與焦點提示。
-- 清楚分層的零 JS 靜態樣式架構：`assets/brand/fayang.css`（共用品牌基礎）、`assets/brand/catalog.css`（開發者首頁目錄）、`mountaindog/product.css`（產品展示頁），以及政策與封測頁沿用的 `style.css` 與 `mountaindog/testing.css`。
+- 清楚分層的零 JS 靜態樣式架構：`assets/brand/fayang.css`（共用品牌基礎）、`assets/brand/catalog.css`（開發者首頁目錄）、`mountaindog/product.css`（產品展示頁），以及政策頁沿用的 `style.css`。
 
 ## Colors
 
@@ -205,7 +205,7 @@ Fayang 的設計系統像一本攤開在自然光下的獨立開發者手札：�
 
 - **開發者首頁（`catalog.css`）**：`640px` 起採雙欄產品列（左圖 `240px`、`1024px` 起 `300px`），手機版單欄依標題狀態 → 圖片 → 簡介 → 滿寬行動按鈕排序，並僅於 `.catalog + .brand-footer` 窄版頁尾加上分隔線，避免樣式外溢至產品頁。
 - **Mountain Dog 產品主頁（`product.css`）**：`1024px` 起首屏採 `0.85fr / 1.6fr` 左右分欄；`768px` 起日常雙圖採 `1.4fr / 1fr` 並排、餵食步驟採兩欄 `320px` 置中並排。在視窗同時滿足 `min-width: 64rem` 與 `min-height: 44rem` 時啟用一屏一區：首屏 `min-height: calc(100svh - var(--header-h))` 並設 `scroll-margin-top: var(--header-h)`，其餘主要章節 `min-height: 100svh`，政策區與 `7rem` 頁尾共用最後一屏。根容器採 `scroll-snap-type: y proximity` 並於 `prefers-reduced-motion: reduce` 關閉為 `none`。所有圖片高度上限保留 `280px` 安全下限（一般場景 `calc(100svh - 18rem)`、成長大圖 `calc(100svh - 16rem)` 且置中、直向玩法圖 `calc(100svh - 28rem)`），且僅設 `min-height` 使 200% 文字縮放時內容自然延展不裁切。
-- **政策與封測頁（`style.css`、`testing.css`）**：政策文件維持 `39rem` 閱讀寬度搭配桌機側欄目錄；封測招募頁採 `80rem` 容器與桌機三欄步驟格線。
+- **政策頁（`style.css`）**：政策文件維持 `39rem` 閱讀寬度搭配桌機側欄目錄。
 
 ## Elevation & Depth
 
@@ -240,8 +240,8 @@ Fayang 的設計系統像一本攤開在自然光下的獨立開發者手札：�
 - **Style:** 使用原生 `<ol role="list">` 依「1. 輸入食物 → 2. 查看反應」排序，標題與說明在圖前；每張直向截圖由 `.game-shot-link` 包覆並於底部常駐 `.game-shot-hint`（「查看完整圖片 ↗」搭配 `.sr-only` 新分頁說明，最小高度 `44px`），另於段落後提供「查看完整橫向畫面 ↗」文字連結，統一以 `target="_blank" rel="noopener"` 開啟原圖。
 - **Hover / Focus:** 圖片外圍顯示 `1px`（hover）或 `2px`（focus-visible）`--accent` 外框（`outline-offset: 5px`），底部提示文字同步轉為 `--accent`。
 
-### Closed Testing CTA & QR Block
-- **Style:** 左側標題、狀態與品牌實色主按鈕（下方配次要政策文字連結），`640px` 起右側並排 `148×148px` 高對比白底黑碼 `testing-qr.svg`（保留 `4` 單位安靜區，深色模式亦不反色以確保相機掃描率）；`< 640px` 隱藏 QR code 改以滿寬主按鈕直接前往測試指引。
+### Store Entry
+- **Style:** 標題與「免費下載 · 無內購」下方放商店入口。Google Play 公開前是 `.game-store-slot`：`--line-strong` 虛線框、`--muted` 文字「即將在 Google Play 上架」、最小高度 `56px`，不可點擊；公開後換成 Google Play 按鈕。下方配次要政策文字連結。
 
 ### Bilingual Policy Directory
 - **Style:** 置於全寬 `--surface` 區塊中，左側為標題（中文主標＋次級 `lang="en"` 副標）與客服信箱入口，右側為原生 `<ul role="list">` 四列雙語連結（隱私權政策／服務條款之中英文頁），每列最小高度 `72px`（`640px` 起 `88px`），以 `--line-strong` 底線分隔、右側附 `→` 提示。

@@ -28,9 +28,9 @@ test('release verification rejects missing product assets', async t => {
   await verify()
   for (const path of [
     'mountaindog/product.css', 'assets/brand/fayang.css', 'assets/brand/future.css',
-    'assets/brand/outfit-latin.woff2', 'mountaindog/testing-qr.svg',
+    'assets/brand/outfit-latin.woff2', 'mountaindog/icon.png',
     'mountaindog/screenshots/v3/catalog-420.webp', 'mountaindog/screenshots/v3/house-960.webp',
-    'mountaindog/screenshots/v3/collection-960.webp', 'mountaindog/screenshots/v3/testing-world-1080.webp',
+    'mountaindog/screenshots/v3/collection-960.webp', 'mountaindog/screenshots/v3/serve-1080.webp',
   ]) {
     await t.test(path, async () => {
       const file = join(published, path)
