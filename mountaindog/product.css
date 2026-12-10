@@ -215,15 +215,8 @@
   margin-top: var(--s-5);
 }
 
-.game-store-slot {
-  display: inline-flex;
-  align-items: center;
+.game-store-button {
   min-height: 56px;
-  padding-inline: var(--s-5);
-  border: 1px dashed var(--line-strong);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: .9375rem;
 }
 
 .game-policies {

@@ -241,7 +241,7 @@ Fayang 的設計系統像一本攤開在自然光下的獨立開發者手札：�
 - **Hover / Focus:** 圖片外圍顯示 `1px`（hover）或 `2px`（focus-visible）`--accent` 外框（`outline-offset: 5px`），底部提示文字同步轉為 `--accent`。
 
 ### Store Entry
-- **Style:** 標題與「免費下載 · 無內購」下方放商店入口。Google Play 公開前是 `.game-store-slot`：`--line-strong` 虛線框、`--muted` 文字「即將在 Google Play 上架」、最小高度 `56px`，不可點擊；公開後換成 Google Play 按鈕。下方配次要政策文字連結。
+- **Style:** 標題與「免費下載 · 無內購」下方放商店入口。商店入口是品牌實色主按鈕 `.game-store-button`（「在 Google Play 下載」搭配 `lang="en"` 副標，最小高度 `56px`），直接連到 Google Play 商店頁面。下方配次要政策文字連結。
 
 ### Bilingual Policy Directory
 - **Style:** 置於全寬 `--surface` 區塊中，左側為標題（中文主標＋次級 `lang="en"` 副標）與客服信箱入口，右側為原生 `<ul role="list">` 四列雙語連結（隱私權政策／服務條款之中英文頁），每列最小高度 `72px`（`640px` 起 `88px`），以 `--line-strong` 底線分隔、右側附 `→` 提示。
